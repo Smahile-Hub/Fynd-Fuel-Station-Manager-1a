@@ -33,7 +33,7 @@ export default function SmartRecommendations({
             <div className={styles.sectionHeader} style={{ marginBottom: '20px' }}>
                 <motion.h2
                     animate={{
-                        color: priceDiff > 0 ? ['#fbbf24', '#fff'] : '#fff'
+                        color: priceDiff > 0 ? ['#fbbf24', 'var(--text-primary)'] : 'var(--text-primary)'
                     }}
                     transition={{ duration: 2, repeat: Infinity, repeatType: 'reverse' }}
                     style={{ fontSize: '1.25rem', fontWeight: '800', letterSpacing: '-0.02em', display: 'flex', alignItems: 'center', gap: '10px' }}
@@ -78,7 +78,7 @@ export default function SmartRecommendations({
                                 <strong style={{ color: '#fbbf24', fontSize: '1rem' }}>Price Opportunity</strong>
                                 <span style={{ fontSize: '0.7rem', background: 'rgba(251, 191, 36, 0.2)', color: '#fbbf24', padding: '2px 8px', borderRadius: '10px', fontWeight: '700' }}>URGENT</span>
                             </div>
-                            <p style={{ margin: 0, fontSize: '0.9rem', color: 'rgba(255,255,255,0.9)', lineHeight: '1.5' }}>
+                            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)', opacity: 0.9, lineHeight: '1.5' }}>
                                 You are <span style={{ fontWeight: '800' }}>₦{Math.round(priceDiff)}</span> above market average.
                                 Lowering by <span style={{ fontWeight: '800' }}>₦5</span> could increase your visits by <span style={{ color: '#22c55e', fontWeight: '800' }}>~12%</span> today.
                             </p>
@@ -112,7 +112,7 @@ export default function SmartRecommendations({
                         </div>
                         <div style={{ flex: 1 }}>
                             <strong style={{ color: '#22c55e', fontSize: '1rem', display: 'block', marginBottom: '4px' }}>Highly Competitive</strong>
-                            <p style={{ margin: 0, fontSize: '0.9rem', color: 'rgba(255,255,255,0.9)', lineHeight: '1.5' }}>
+                            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)', opacity: 0.9, lineHeight: '1.5' }}>
                                 You currently have the <span style={{ fontWeight: '800' }}>best price</span> in a 3km radius. This is a prime moment to build long-term driver loyalty.
                             </p>
                         </div>
@@ -155,7 +155,7 @@ export default function SmartRecommendations({
                                     <strong style={{ color: 'var(--primary)', fontSize: '1rem' }}>Boost Visibility</strong>
                                     <ChevronRight size={18} color="var(--primary)" />
                                 </div>
-                                <p style={{ margin: 0, fontSize: '0.9rem', color: 'rgba(255,255,255,0.9)', lineHeight: '1.5' }}>
+                                <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)', opacity: 0.9, lineHeight: '1.5' }}>
                                     Your station visibility can increase by up to <span style={{ color: 'var(--primary)', fontWeight: '800' }}>40%</span>. Start a 2-hour Flash Sale now.
                                 </p>
                             </div>
@@ -183,7 +183,7 @@ export default function SmartRecommendations({
                     )}
                     <div>
                         <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: '600' }}>Status</div>
-                        <div style={{ fontSize: '0.85rem', fontWeight: '700', color: isOutOfStock ? '#ef4444' : '#fff' }}>
+                        <div style={{ fontSize: '0.85rem', fontWeight: '700', color: isOutOfStock ? '#ef4444' : 'var(--text-primary)' }}>
                             {isOutOfStock ? 'Offline' : 'Live on Map'}
                         </div>
                     </div>

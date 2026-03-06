@@ -58,7 +58,7 @@ export default function FeedbackSnapshot({ feedbacks }: FeedbackSnapshotProps) {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {feedbacks.slice(0, 3).map((f: any) => (
-                    <div key={f.id} className={styles.competitorCard} style={{ padding: '12px', background: 'rgba(255,255,255,0.03)', borderRadius: '12px', border: f.type === 'report' ? '1px solid rgba(59, 130, 246, 0.2)' : 'none' }}>
+                    <div key={f.id} className={styles.competitorCard} style={{ padding: '12px', background: 'var(--surface)', borderRadius: '12px', border: f.type === 'report' ? '1px solid rgba(59, 130, 246, 0.2)' : 'none' }}>
                         <div
                             style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', cursor: f.user_id ? 'pointer' : 'default' }}
                             onClick={() => f.user_id && handleOpenScoutProfile(f.user_id)}
@@ -95,7 +95,7 @@ export default function FeedbackSnapshot({ feedbacks }: FeedbackSnapshotProps) {
                             </div>
                         )}
 
-                        <p style={{ fontSize: '0.9rem', fontStyle: f.type === 'report' ? 'normal' : 'italic', color: 'var(--text-main)', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                        <p style={{ fontSize: '0.9rem', fontStyle: f.type === 'report' ? 'normal' : 'italic', color: 'var(--text-primary)', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                             {f.comment || (f.type === 'report' ? "Verified station activity." : "")}
                         </p>
                         <div style={{ marginTop: '8px', fontSize: '0.7rem', color: 'var(--text-secondary)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

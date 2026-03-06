@@ -59,7 +59,7 @@ export default function MarketTrendChart({ data }: { data: TrendPoint[] }) {
                 {/* Legend */}
                 <g transform="translate(280, 20)">
                     <line x1="0" y1="0" x2="20" y2="0" stroke="var(--primary)" strokeWidth="3" />
-                    <text x="25" y="4" fill="var(--text-main)" fontSize="10">You</text>
+                    <text x="25" y="4" fill="var(--text-primary)" fontSize="10">You</text>
                     <line x1="0" y1="15" x2="20" y2="15" stroke="var(--text-secondary)" strokeWidth="2" strokeDasharray="3,3" />
                     <text x="25" y="19" fill="var(--text-secondary)" fontSize="10">Market</text>
                 </g>

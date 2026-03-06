@@ -8,6 +8,7 @@
   --text-primary: #111827;
   --text-secondary: #4b5563;
   --card-bg: #ffffff;
+  --bg-muted: #f8f9fa;
 }
 
 [data-theme='dark'] {
@@ -20,6 +21,7 @@
   --text-primary: #ffffff;
   --text-secondary: #9ca3af;
   --card-bg: #1a1b1f;
+  --bg-muted: #242529;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,6 +35,7 @@
     --text-primary: #ffffff;
     --text-secondary: #9ca3af;
     --card-bg: #1a1b1f;
+    --bg-muted: #242529;
   }
 }
 

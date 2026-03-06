@@ -38,7 +38,7 @@ export default function DashboardEducation() {
         const parts = text.split(/(\*\*.*?\*\*)/g);
         return parts.map((part, i) => {
             if (part.startsWith('**') && part.endsWith('**')) {
-                return <strong key={i} style={{ color: '#fff', fontWeight: '700' }}>{part.slice(2, -2)}</strong>;
+                return <strong key={i} style={{ color: 'var(--text-primary)', fontWeight: '700' }}>{part.slice(2, -2)}</strong>;
             }
             return part;
         });
@@ -47,8 +47,8 @@ export default function DashboardEducation() {
     return (
         <div
             style={{
-                background: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'var(--card-bg)',
+                border: '1px solid var(--border)',
                 borderRadius: '24px',
                 marginBottom: '24px',
                 backdropFilter: 'blur(20px)',
@@ -62,7 +62,7 @@ export default function DashboardEducation() {
         >
             <motion.button
                 onClick={() => setIsExpanded(!isExpanded)}
-                whileHover={{ background: 'rgba(255, 255, 255, 0.05)' }}
+                whileHover={{ background: 'var(--surface)' }}
                 whileTap={{ scale: 0.995 }}
                 style={{
                     width: '100%',
@@ -73,7 +73,7 @@ export default function DashboardEducation() {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     cursor: 'pointer',
-                    color: '#fff',
+                    color: 'var(--text-primary)',
                     outline: 'none',
                     textAlign: 'left'
                 }}
@@ -93,7 +93,7 @@ export default function DashboardEducation() {
                     </div>
                     <div>
                         <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: '800', letterSpacing: '-0.01em' }}>Understanding Your Data</h3>
-                        <p style={{ margin: '4px 0 0 0', fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)', fontWeight: '500' }}>
+                        <p style={{ margin: '4px 0 0 0', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: '500' }}>
                             Learn how we calculate your station&apos;s performance metrics.
                         </p>
                     </div>
@@ -101,7 +101,7 @@ export default function DashboardEducation() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <motion.span
                         animate={{ opacity: isExpanded ? 0.6 : 1 }}
-                        style={{ fontSize: '0.75rem', fontWeight: '800', color: 'rgba(255,255,255,0.4)', letterSpacing: '0.05em' }}
+                        style={{ fontSize: '0.75rem', fontWeight: '800', color: 'var(--text-secondary)', opacity: 0.4, letterSpacing: '0.05em' }}
                     >
                         {isExpanded ? 'COLLAPSE' : 'EXPAND'}
                     </motion.span>
@@ -109,7 +109,7 @@ export default function DashboardEducation() {
                         animate={{ rotate: isExpanded ? 180 : 0 }}
                         style={{
                             padding: '6px',
-                            background: 'rgba(255,255,255,0.05)',
+                            background: 'var(--surface)',
                             borderRadius: '50%',
                             display: 'flex',
                             alignItems: 'center',
@@ -142,10 +142,10 @@ export default function DashboardEducation() {
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: idx * 0.1 }}
-                                        whileHover={{ translateY: -4, background: 'rgba(255,255,255,0.05)' }}
+                                        whileHover={{ translateY: -4, background: 'var(--surface)' }}
                                         style={{
-                                            background: 'rgba(255,255,255,0.02)',
-                                            border: '1px solid rgba(255,255,255,0.08)',
+                                            background: 'var(--surface)',
+                                            border: '1px solid var(--border)',
                                             padding: '24px',
                                             borderRadius: '24px',
                                             display: 'flex',
@@ -157,7 +157,7 @@ export default function DashboardEducation() {
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                                             <div style={{
                                                 color: metric.color,
-                                                background: `${metric.color}15`,
+                                                background: `${metric.color}25`,
                                                 padding: '10px',
                                                 borderRadius: '12px',
                                                 display: 'flex',
@@ -166,9 +166,9 @@ export default function DashboardEducation() {
                                             }}>
                                                 {metric.icon}
                                             </div>
-                                            <strong style={{ fontSize: '1rem', color: '#fff', fontWeight: '700' }}>{metric.title}</strong>
+                                            <strong style={{ fontSize: '1rem', color: 'var(--text-primary)', fontWeight: '700' }}>{metric.title}</strong>
                                         </div>
-                                        <p style={{ margin: 0, fontSize: '0.9rem', color: 'rgba(255,255,255,0.6)', lineHeight: '1.7' }}>
+                                        <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: '1.7' }}>
                                             {parseDescription(metric.description)}
                                         </p>
                                     </motion.div>
@@ -196,8 +196,8 @@ export default function DashboardEducation() {
                                 }}>
                                     <Zap size={20} />
                                 </div>
-                                <p style={{ margin: 0, fontSize: '0.9rem', color: 'rgba(255,255,255,0.8)', lineHeight: '1.5' }}>
-                                    <strong style={{ color: '#fff' }}>Pro Tip:</strong> Price updates daily increase accuracy by up to <span style={{ color: '#22c55e', fontWeight: '900' }}>35%</span>. Keeping your data fresh builds driver trust instantly.
+                                <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)', opacity: 0.8, lineHeight: '1.5' }}>
+                                    <strong style={{ color: 'var(--text-primary)' }}>Pro Tip:</strong> Price updates daily increase accuracy by up to <span style={{ color: '#22c55e', fontWeight: '900' }}>35%</span>. Keeping your data fresh builds driver trust instantly.
                                 </p>
                             </motion.div>
                         </div>

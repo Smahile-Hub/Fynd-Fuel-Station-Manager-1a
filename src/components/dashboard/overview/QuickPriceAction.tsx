@@ -61,7 +61,7 @@ export default function QuickPriceAction({ fuelType, initialPrice }: QuickPriceA
                             display: 'flex',
                             alignItems: 'center',
                             gap: '8px',
-                            background: 'rgba(255,255,255,0.05)',
+                            background: 'var(--surface)',
                             padding: '4px 8px',
                             borderRadius: '12px',
                             border: '1px solid var(--primary)'
@@ -109,7 +109,7 @@ export default function QuickPriceAction({ fuelType, initialPrice }: QuickPriceA
                                 onClick={() => setIsEditing(false)}
                                 disabled={isUpdating}
                                 style={{
-                                    background: 'rgba(255,255,255,0.1)',
+                                    background: 'var(--border)',
                                     color: 'var(--text-secondary)',
                                     border: 'none',
                                     borderRadius: '6px',

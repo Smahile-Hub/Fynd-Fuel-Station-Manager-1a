@@ -14,12 +14,25 @@ export default function StockOutToggle({ stationId, isOutOfStock: initialStatus 
     const [isOutOfStock, setIsOutOfStock] = useState(initialStatus);
     const [isLoading, setIsLoading] = useState(false);
 
+    // Logic reversal: 
+    // isOutOfStock (db) = true  => Switch OFF (Left/Red)
+    // isOutOfStock (db) = false => Switch ON  (Right/Green)
+    const isFuelAvailable = !isOutOfStock;
+
     async function handleToggle() {
+        if (isFuelAvailable) {
+            // Manager is switching to "NO FUEL"
+            const confirmed = window.confirm(
+                "Are you sure there is NO FUEL? \n\nThis will mark your station as 'OUT OF STOCK' and hide it from drivers on the app."
+            );
+            if (!confirmed) return;
+        }
+
         setIsLoading(true);
         try {
-            const newStatus = !isOutOfStock;
-            await toggleStockStatus(stationId, newStatus);
-            setIsOutOfStock(newStatus);
+            const nextIsOutOfStock = !isOutOfStock;
+            await toggleStockStatus(stationId, nextIsOutOfStock);
+            setIsOutOfStock(nextIsOutOfStock);
         } catch (error) {
             console.error('Failed to toggle stock status:', error);
             alert('Failed to update stock status.');
@@ -30,22 +43,22 @@ export default function StockOutToggle({ stationId, isOutOfStock: initialStatus 
 
     return (
         <div className={styles.statCard} style={{
-            border: isOutOfStock ? '2px solid #ef4444' : '1px solid var(--border)',
-            background: isOutOfStock ? 'rgba(239, 68, 68, 0.05)' : 'var(--card-bg)',
+            border: !isFuelAvailable ? '2px solid #ef4444' : '1px solid var(--border)',
+            background: !isFuelAvailable ? 'rgba(239, 68, 68, 0.05)' : 'var(--card-bg)',
             transition: 'all 0.3s ease'
         }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <div className={styles.statIcon} style={{
-                        background: isOutOfStock ? 'rgba(239, 68, 68, 0.1)' : 'rgba(34, 197, 94, 0.1)',
-                        color: isOutOfStock ? '#ef4444' : '#22c55e'
+                        background: isFuelAvailable ? 'rgba(34, 197, 94, 0.1)' : 'rgba(239, 68, 68, 0.1)',
+                        color: isFuelAvailable ? '#22c55e' : '#ef4444'
                     }}>
-                        {isOutOfStock ? <ZapOff size={20} /> : <Zap size={20} />}
+                        {isFuelAvailable ? <Zap size={20} /> : <ZapOff size={20} />}
                     </div>
                     <div>
-                        <h3 style={{ fontSize: '0.95rem', margin: 0 }}>Stock Availability</h3>
+                        <h3 style={{ fontSize: '0.95rem', margin: 0 }}>Fuel Availability</h3>
                         <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: 0 }}>
-                            {isOutOfStock ? 'Station marked CLOSED' : 'Accepting drivers'}
+                            {isFuelAvailable ? 'Station is ACTIVE' : 'OUT OF STOCK'}
                         </p>
                     </div>
                 </div>
@@ -53,17 +66,17 @@ export default function StockOutToggle({ stationId, isOutOfStock: initialStatus 
                     cursor: isLoading ? 'not-allowed' : 'pointer',
                     opacity: isLoading ? 0.6 : 1
                 }}>
-                    <div className={`${styles.toggle} ${isOutOfStock ? styles.toggleActive : ''}`} style={{
-                        background: isOutOfStock ? '#ef4444' : 'var(--border)'
+                    <div className={styles.toggle} style={{
+                        background: isFuelAvailable ? '#22c55e' : 'var(--border)'
                     }}>
                         <div className={styles.toggleThumb} style={{
-                            transform: isOutOfStock ? 'translateX(20px)' : 'translateX(0)'
+                            transform: isFuelAvailable ? 'translateX(20px)' : 'translateX(0)'
                         }} />
                     </div>
                 </div>
             </div>
 
-            {isOutOfStock && (
+            {!isFuelAvailable && (
                 <div style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -75,7 +88,7 @@ export default function StockOutToggle({ stationId, isOutOfStock: initialStatus 
                     fontSize: '0.8rem',
                     fontWeight: 600
                 }}>
-                    <AlertCircle size={14} /> Emergency: Station Hidden from App
+                    <AlertCircle size={14} /> Warning: Hidden from Drivers
                 </div>
             )}
         </div>

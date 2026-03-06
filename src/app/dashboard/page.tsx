@@ -298,10 +298,10 @@ export default function DashboardOverview() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
 
                         {/* Minimizable Education Banner */}
-                        <motion.div variants={itemVars} style={{ background: 'var(--card-bg, #fff)', borderRadius: '12px', border: '1px solid var(--border)', overflow: 'hidden' }}>
+                        <motion.div variants={itemVars} style={{ background: 'var(--card-bg)', borderRadius: '12px', border: '1px solid var(--border)', overflow: 'hidden' }}>
                             <div
                                 onClick={() => setIsEduMinimized(!isEduMinimized)}
-                                style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', cursor: 'pointer', background: 'var(--bg-muted, #f8f9fa)' }}
+                                style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', cursor: 'pointer', background: 'var(--bg-muted)' }}
                             >
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600, color: 'var(--text-primary)' }}>
                                     <Info size={18} color="var(--primary)" />

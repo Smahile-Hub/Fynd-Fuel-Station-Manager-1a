@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { updateNotificationPreferences } from '@/app/dashboard/settings/actions';
+import styles from '@/app/dashboard/dashboard.module.css';
 
 interface NotificationSettingsProps {
     initialPreferences: {
@@ -36,40 +37,31 @@ export default function NotificationSettings({ initialPreferences }: Notificatio
     };
 
     const items = [
-        { key: 'low_stock_alerts' as const, label: 'Low Stock Alerts' },
-        { key: 'competitor_price_changes' as const, label: 'Competitor Price Changes' },
-        { key: 'weekly_analytics' as const, label: 'Weekly Analytics Report' },
+        { key: 'low_stock_alerts' as const, label: 'Low Stock Alerts', description: 'Get alerts when fuel levels fall below threshold.' },
+        { key: 'competitor_price_changes' as const, label: 'Competitor Changes', description: 'Notifications when nearby stations update prices.' },
+        { key: 'weekly_analytics' as const, label: 'Weekly Reports', description: 'A detailed summary of your station performance.' },
     ];
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', opacity: isUpdating ? 0.7 : 1, transition: 'opacity 0.2s' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', opacity: isUpdating ? 0.7 : 1, transition: 'opacity 0.2s' }}>
             {items.map((item, i) => {
                 const isActive = prefs[item.key];
                 return (
-                    <div key={item.key} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0', borderBottom: i < items.length - 1 ? '1px solid var(--border)' : 'none' }}>
-                        <span>{item.label}</span>
-                        <div
-                            onClick={() => !isUpdating && togglePreference(item.key)}
-                            style={{
-                                width: '40px',
-                                height: '24px',
-                                background: isActive ? 'var(--primary)' : 'var(--border)',
-                                borderRadius: '12px',
-                                position: 'relative',
-                                cursor: isUpdating ? 'not-allowed' : 'pointer',
-                                transition: 'background 0.2s'
-                            }}
-                        >
-                            <div style={{
-                                width: '18px',
-                                height: '18px',
-                                background: '#fff',
-                                borderRadius: '50%',
-                                position: 'absolute',
-                                top: '3px',
-                                left: isActive ? '19px' : '3px',
-                                transition: 'left 0.2s'
-                            }} />
+                    <div key={item.key} className={styles.infoRow} style={{ borderBottom: i < items.length - 1 ? '1px solid rgba(255, 255, 255, 0.05)' : 'none', padding: '16px 0' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                            <span style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.95rem' }}>{item.label}</span>
+                            <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{item.description}</p>
+                        </div>
+
+                        <div className={styles.toggleWrapper} onClick={() => !isUpdating && togglePreference(item.key)}>
+                            <div className={`${styles.toggle} ${isActive ? styles.toggleActive : ''} ${isUpdating ? 'cursor-not-allowed' : ''}`}>
+                                <div
+                                    className={styles.toggleThumb}
+                                    style={{
+                                        transform: isActive ? 'translateX(20px)' : 'translateX(0)'
+                                    }}
+                                />
+                            </div>
                         </div>
                     </div>
                 );

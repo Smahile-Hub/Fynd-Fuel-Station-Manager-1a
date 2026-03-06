@@ -79,26 +79,26 @@ export default function CompetitorWatch({ competitors, yourPrice }: CompetitorWa
                                             position: 'absolute',
                                             bottom: '100%',
                                             right: 0,
-                                            background: '#1e293b',
+                                            background: 'var(--card-bg)',
                                             padding: '12px',
                                             borderRadius: '12px',
-                                            border: '1px solid rgba(168, 85, 247, 0.3)',
+                                            border: '1px solid var(--border)',
                                             zIndex: 50,
-                                            boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
+                                            boxShadow: '0 10px 25px rgba(0,0,0,0.1)',
                                             width: '200px',
                                             pointerEvents: 'none'
                                         }}
                                     >
-                                        <div style={{ fontSize: '0.75rem', fontWeight: 700, marginBottom: '8px', color: '#fff' }}>7-Day Stability</div>
+                                        <div style={{ fontSize: '0.75rem', fontWeight: 700, marginBottom: '8px', color: 'var(--text-primary)' }}>7-Day Stability</div>
                                         <div style={{ display: 'flex', gap: '4px', height: '30px', alignItems: 'flex-end', marginBottom: '8px' }}>
                                             {[40, 60, 45, 70, 50, 65, 55].map((h, i) => (
                                                 <div key={i} style={{ flex: 1, background: 'var(--primary)', height: `${h}%`, borderRadius: '2px', opacity: 0.6 }} />
                                             ))}
                                         </div>
-                                        <div style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.7)' }}>
+                                        <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
                                             Status: <span style={{ color: '#22c55e' }}>Highly Stable</span>
                                         </div>
-                                        <div style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.7)' }}>
+                                        <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
                                             Last change: 2 days ago
                                         </div>
                                     </motion.div>

@@ -28,7 +28,7 @@ export default async function SettingsPage() {
 
     return (
         <div className={styles.dashboard}>
-            <header className={styles.header}>
+            <header className={styles.settingsHeaderCard}>
                 <div>
                     <h1>Settings & Preferences</h1>
                     <p>Manage your profile, station details, and app preferences.</p>
@@ -38,8 +38,8 @@ export default async function SettingsPage() {
             <div className={styles.mainContent} style={{ maxWidth: '800px' }}>
 
                 {/* 1. Manager Profile Section */}
-                <section className={styles.chartArea} style={{ background: 'var(--surface)', padding: '24px', borderRadius: '12px', border: '1px solid var(--border)' }}>
-                    <div className={styles.sectionHeader} style={{ marginBottom: '20px' }}>
+                <section className={styles.chartArea}>
+                    <div className={styles.sectionHeader} style={{ marginBottom: '24px' }}>
                         <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                             <User size={20} color="var(--primary)" />
                             Manager Profile
@@ -47,65 +47,45 @@ export default async function SettingsPage() {
                         <p>Update your personal contact information.</p>
                     </div>
 
-                    <form action={updateManagerProfile as any} style={{ display: 'grid', gap: '16px' }}>
-                        <div style={{ display: 'grid', gap: '8px' }}>
-                            <label style={{ fontSize: '0.9rem', fontWeight: 500 }}>Full Name</label>
+                    <form action={updateManagerProfile as any} style={{ display: 'grid', gap: '8px' }}>
+                        <div className={styles.inputGroup}>
+                            <label className={styles.inputLabel}>Full Name</label>
                             <input
                                 type="text"
                                 name="fullName"
                                 defaultValue={profile?.full_name || ''}
-                                style={{
-                                    padding: '10px',
-                                    borderRadius: '8px',
-                                    border: '1px solid var(--border)',
-                                    background: 'var(--background)',
-                                    color: 'var(--text-primary)'
-                                }}
+                                className={styles.premiumInput}
                             />
                         </div>
-                        <div style={{ display: 'grid', gap: '8px' }}>
-                            <label style={{ fontSize: '0.9rem', fontWeight: 500 }}>Phone Number</label>
+                        <div className={styles.inputGroup}>
+                            <label className={styles.inputLabel}>Phone Number</label>
                             <input
                                 type="tel"
                                 name="phoneNumber"
                                 defaultValue={profile?.phone_number || ''}
-                                style={{
-                                    padding: '10px',
-                                    borderRadius: '8px',
-                                    border: '1px solid var(--border)',
-                                    background: 'var(--background)',
-                                    color: 'var(--text-primary)'
-                                }}
+                                className={styles.premiumInput}
                             />
                         </div>
-                        <div style={{ display: 'grid', gap: '8px' }}>
-                            <label style={{ fontSize: '0.9rem', fontWeight: 500 }}>Email Address</label>
+                        <div className={styles.inputGroup}>
+                            <label className={styles.inputLabel}>Email Address</label>
                             <input
                                 type="email"
                                 value={user?.email || ''}
                                 disabled
-                                style={{
-                                    padding: '10px',
-                                    borderRadius: '8px',
-                                    border: '1px solid var(--border)',
-                                    background: 'var(--background)', // differ slightly to show disabled?
-                                    opacity: 0.7,
-                                    cursor: 'not-allowed',
-                                    color: 'var(--text-secondary)'
-                                }}
+                                className={styles.premiumInput}
                             />
                             <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Email cannot be changed directly. Contact support.</span>
                         </div>
 
-                        <button type="submit" className="btn-primary" style={{ marginTop: '10px', width: 'fit-content', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <Save size={16} /> Save Changes
+                        <button type="submit" className="btn-primary" style={{ marginTop: '16px', width: 'fit-content', display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 24px', borderRadius: '12px' }}>
+                            <Save size={18} /> Save Changes
                         </button>
                     </form>
                 </section>
 
                 {/* 2. Station Identity (Read-Only) */}
-                <section className={styles.chartArea} style={{ background: 'var(--surface)', padding: '24px', borderRadius: '12px', border: '1px solid var(--border)' }}>
-                    <div className={styles.sectionHeader} style={{ marginBottom: '20px' }}>
+                <section className={styles.chartArea}>
+                    <div className={styles.sectionHeader} style={{ marginBottom: '24px' }}>
                         <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                             <MapPin size={20} color="#eab308" />
                             Station Identity
@@ -113,27 +93,25 @@ export default async function SettingsPage() {
                         <p>Station details are verified and cannot be edited manually.</p>
                     </div>
 
-                    <div style={{ display: 'grid', gap: '16px', opacity: 0.9 }}>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                            <div style={{ display: 'grid', gap: '4px' }}>
-                                <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Station Name</label>
-                                <div style={{ fontWeight: 500 }}>{station?.name}</div>
-                            </div>
-                            <div style={{ display: 'grid', gap: '4px' }}>
-                                <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Brand Affiliation</label>
-                                <div style={{ fontWeight: 500 }}>{station?.brand}</div>
-                            </div>
+                    <div className={styles.infoCard}>
+                        <div className={styles.infoRow}>
+                            <span>Station Name</span>
+                            <strong>{station?.name}</strong>
                         </div>
-                        <div style={{ display: 'grid', gap: '4px' }}>
-                            <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Address</label>
-                            <div style={{ fontWeight: 500 }}>{station?.address}, {station?.city}, {station?.state}</div>
+                        <div className={styles.infoRow}>
+                            <span>Brand Affiliation</span>
+                            <strong>{station?.brand}</strong>
+                        </div>
+                        <div className={styles.infoRow}>
+                            <span>Address</span>
+                            <strong>{station?.address}, {station?.city}, {station?.state}</strong>
                         </div>
                     </div>
                 </section>
 
                 {/* 3. Notifications (Mock UI) */}
-                <section className={styles.chartArea} style={{ background: 'var(--surface)', padding: '24px', borderRadius: '12px', border: '1px solid var(--border)' }}>
-                    <div className={styles.sectionHeader} style={{ marginBottom: '20px' }}>
+                <section className={styles.chartArea}>
+                    <div className={styles.sectionHeader} style={{ marginBottom: '24px' }}>
                         <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                             <Bell size={20} color="#a855f7" />
                             Notifications
@@ -155,12 +133,13 @@ export default async function SettingsPage() {
                 <AppearanceSettings />
 
                 {/* 4. Security */}
-                <section className={styles.chartArea} style={{ background: 'var(--surface)', padding: '24px', borderRadius: '12px', border: '1px solid var(--border)' }}>
-                    <div className={styles.sectionHeader} style={{ marginBottom: '20px' }}>
+                <section className={`${styles.chartArea} ${styles.dangerZone}`} style={{ marginTop: '24px' }}>
+                    <div className={styles.sectionHeader} style={{ marginBottom: '24px' }}>
                         <h2 style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                             <Shield size={20} color="#ef4444" />
                             Security
                         </h2>
+                        <p>Manage account security and access sessions.</p>
                     </div>
 
                     <SignOutButton />

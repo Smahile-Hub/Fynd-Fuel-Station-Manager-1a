@@ -21,7 +21,7 @@ export default function RevenueProjection({ todayVisits, price }: RevenueProject
 
     return (
         <div className={styles.statCard} style={{
-            background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%)',
+            background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, var(--surface) 100%)',
             border: '1px solid rgba(34, 197, 94, 0.2)'
         }}>
             <div className={styles.statIcon} style={{ background: 'rgba(34, 197, 94, 0.2)', color: '#22c55e' }}>
@@ -42,7 +42,7 @@ export default function RevenueProjection({ todayVisits, price }: RevenueProject
                     <TrendingUp size={12} />
                     <span>Based on {todayVisits} visitors today</span>
                 </div>
-                <div style={{ height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px', marginTop: '8px', overflow: 'hidden' }}>
+                <div style={{ height: '6px', background: 'var(--border)', borderRadius: '3px', marginTop: '8px', overflow: 'hidden' }}>
                     <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: '65%' }}
