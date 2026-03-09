@@ -1,33 +1,30 @@
 'use client';
 
-import { createClient } from '@/utils/supabase/client';
-import styles from './dashboard.module.css';
-import {
-    TrendingUp,
-    Users,
-    Droplet,
-    Activity,
-    AlertTriangle,
-    Award,
-    Rocket,
-    ChevronDown,
-    ChevronUp,
-    Info
-} from 'lucide-react';
 import CompetitorWatch from '@/components/dashboard/overview/CompetitorWatch';
 import FeedbackSnapshot from '@/components/dashboard/overview/FeedbackSnapshot';
-import StockOutToggle from '@/components/dashboard/pricing/StockOutToggle';
 import MarketTrendChart from '@/components/dashboard/overview/MarketTrendChart';
 import MobileQuickUpdate from '@/components/dashboard/overview/MobileQuickUpdate';
-import { motion, AnimatePresence } from 'framer-motion';
+import StockOutToggle from '@/components/dashboard/pricing/StockOutToggle';
+import { createClient } from '@/utils/supabase/client';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+    ChevronDown,
+    ChevronUp,
+    Clock,
+    Droplet,
+    Info,
+    TrendingUp,
+    Users
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
+import styles from './dashboard.module.css';
 
+import DashboardEducation from '@/components/dashboard/overview/DashboardEducation';
 import QuickPriceAction from '@/components/dashboard/overview/QuickPriceAction';
 import SmartRecommendations from '@/components/dashboard/overview/SmartRecommendations';
-import DashboardEducation from '@/components/dashboard/overview/DashboardEducation';
+import Link from 'next/link';
 import { getActivePromotion } from './promotions/actions';
 import ActivePromotionCard from './promotions/ActivePromotionCard';
-import Link from 'next/link';
 
 export default function DashboardOverview() {
     const [data, setData] = useState<any>(null);
@@ -428,7 +425,72 @@ export default function DashboardOverview() {
 
                             <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '16px 0' }} />
 
+
                             <StockOutToggle stationId={station?.id} isOutOfStock={station?.is_out_of_stock || false} />
+
+                            <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '16px 0' }} />
+
+                            <div style={{ marginTop: '20px' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-primary)', fontWeight: 600 }}>
+                                        <Clock size={18} color="var(--primary)" /> Operating Hours
+                                    </div>
+                                </div>
+                                <div style={{ display: 'flex', gap: '12px' }}>
+
+                                    <div style={{ flex: 1 }}>
+                                        <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '4px' }}>Opening</label>
+                                        <input
+                                            type="time"
+                                            value={station?.opening_time || ''}
+                                            onChange={async (e) => {
+                                                const newTime = e.target.value;
+                                                const { error } = await supabase
+                                                    .from('stations')
+                                                    .update({ opening_time: newTime })
+                                                    .eq('id', station.id);
+                                                if (error) alert('Failed to update opening time');
+                                                else setData({ ...data, station: { ...station, opening_time: newTime } });
+                                            }}
+                                            style={{
+                                                width: '100%',
+                                                padding: '8px',
+                                                borderRadius: '6px',
+                                                border: '1px solid var(--border)',
+                                                background: 'var(--bg-input)',
+                                                color: 'var(--text-primary)'
+                                            }}
+                                        />
+                                    </div>
+                                    <div style={{ flex: 1 }}>
+                                        <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '4px' }}>Closing</label>
+                                        <input
+                                            type="time"
+                                            value={station?.closing_time || ''}
+                                            onChange={async (e) => {
+                                                const newTime = e.target.value;
+                                                const { error } = await supabase
+                                                    .from('stations')
+                                                    .update({ closing_time: newTime })
+                                                    .eq('id', station.id);
+                                                if (error) alert('Failed to update closing time');
+                                                else setData({ ...data, station: { ...station, closing_time: newTime } });
+                                            }}
+                                            style={{
+                                                width: '100%',
+                                                padding: '8px',
+                                                borderRadius: '6px',
+                                                border: '1px solid var(--border)',
+                                                background: 'var(--bg-input)',
+                                                color: 'var(--text-primary)'
+                                            }}
+                                        />
+                                    </div>
+                                </div>
+                                <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '8px' }}>
+                                    Users will see "Closed" on your profile outside these hours.
+                                </p>
+                            </div>
                         </motion.div>
 
                         <motion.div variants={itemVars}>
@@ -446,7 +508,7 @@ export default function DashboardOverview() {
 
                     </div>
                 </div>
-            </div>
-        </motion.div>
+            </div >
+        </motion.div >
     );
 }
