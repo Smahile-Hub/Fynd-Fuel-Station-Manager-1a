@@ -4,6 +4,7 @@ import { createClient } from '@/utils/supabase/server';
 import { revalidatePath } from 'next/cache';
 import paystack from '@/utils/paystack';
 import { sendLocalShoutout } from '@/services/notification.service';
+import { getSiteUrl } from '@/utils/url';
 
 export async function getWalletInfo() {
     const supabase = await createClient();
@@ -213,10 +214,11 @@ export async function initializeTransaction(amount: number) {
     if (!user) throw new Error('Unauthorized');
 
     try {
+        const siteUrl = await getSiteUrl();
         const response = await paystack.transaction.initialize({
             email: user.email!,
             amount: amount * 100, // Paystack uses kobo
-            callback_url: `${process.env.NEXT_PUBLIC_SITE_URL}/dashboard/promotions/verify`,
+            callback_url: `${siteUrl}/dashboard/promotions/verify`,
             metadata: {
                 user_id: user.id,
                 type: 'wallet_topup'
